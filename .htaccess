@@ -1,0 +1,30 @@
+# Désactiver le listing des répertoires
+Options -Indexes
+
+# Redirection vers le serveur Next.js
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Si ce n'est pas le fichier index.html
+    RewriteCond %{REQUEST_URI} !^/ecotrack/index\.html$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Afficher la page de redirection
+    RewriteRule ^.*$ /ecotrack/index.html [L]
+</IfModule>
+
+# Sécurité : Bloquer l'accès aux fichiers sensibles
+<FilesMatch "^\.(.*)$|^(package\.json|package-lock\.json|tsconfig\.json|next\.config\.js|\.env\..*|node_modules)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloquer l'accès au dossier node_modules
+RedirectMatch 403 ^/ecotrack/node_modules/.*$
+
+# Bloquer l'accès aux fichiers TypeScript source
+<FilesMatch "\.(ts|tsx)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
